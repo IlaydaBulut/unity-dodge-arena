@@ -14,3 +14,4 @@ UserSettings/
 *.pidb
 *.booproj
 *.svd
+.vs/
