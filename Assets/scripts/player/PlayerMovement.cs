@@ -13,6 +13,13 @@ public class PlayerMovement : MonoBehaviour
     private Vector3 movement;
     private float currentSpeed;
 
+    public Transform groundCheck;
+    public float groundCheckRadius = 0.2f;
+    public LayerMask groundLayer;
+
+    private bool isGrounded;
+    private bool jumpRequested;
+
     void Start()
     {
         rb = GetComponent<Rigidbody>();
@@ -62,6 +69,16 @@ public class PlayerMovement : MonoBehaviour
         movement = movement.normalized;
 
 
+        isGrounded = Physics.CheckSphere(
+            groundCheck.position,
+            groundCheckRadius,
+            groundLayer
+            );
+        if (Keyboard.current.spaceKey.wasPressedThisFrame && isGrounded)
+        {
+            jumpRequested = true;
+        }
+
     }
 
 
@@ -71,6 +88,13 @@ public class PlayerMovement : MonoBehaviour
         rb.MovePosition(
             rb.position + movement * currentSpeed * Time.fixedDeltaTime
         );
+
+
+        if (jumpRequested)
+        {
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+            jumpRequested = false;
+        }
     }
 
 
